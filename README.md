@@ -27,6 +27,17 @@ npm run assets   # 從 legacy/ 重新產生照片、音量曲線與海岸線
 
 `dist/` 是純靜態檔案，每段聲音都有自己的 `sound/<slug>/index.html`，可以直接放到任何靜態主機的網域根目錄。
 
+## 部署
+
+正式站是 `ballchen.cc` 主機上的靜態檔案，由 nginx 提供。更新網站：
+
+```bash
+SITE_URL=https://listento.tw npm run build
+rsync -rtpz --delete dist/ ballchen.cc:apps/listentotw/site/
+```
+
+nginx 設定的原稿在 `deploy/listento.tw.conf`。伺服器上的版本另有 certbot 加入的 HTTPS 設定，不要直接覆蓋。
+
 ## 結構
 
 | 路徑 | 內容 |
